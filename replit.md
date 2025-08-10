@@ -16,22 +16,25 @@ This is a single-file Nushell script that implements a complete terminal-based g
 
 ### Core Technology Stack
 - **Nushell** (version 0.93+) - Modern shell with functional programming features
-- **Pure Script Implementation** - No external dependencies or frameworks
+- **Pure Script Implementation** - No external dependencies, web frameworks, or JavaScript
 - **Cross-platform** - Runs on any system with Nushell installed
+- **Terminal-only** - No web interface, browsers, or GUI components
 
 ### Game Logic Features
 - **Dynamic Choice Filtering** - Remaining valid numbers update after each guess
-- **Input Validation** - Handles invalid inputs, duplicates, and out-of-range numbers
+- **Native Input List** - Uses Nushell's built-in `input list` for arrow key navigation
 - **Attempt Tracking** - Records and displays the complete guessing journey
 - **Fantasy Theming** - Mystical language and Unicode symbols for immersive experience
 - **Replay System** - Continuous gameplay with multiple rounds
+- **Screen Management** - Uses `clear` function for clean display transitions
 
 ### Technical Implementation
+- **Pure Nushell** - No bash calls or external dependencies
 - **Functional Programming** - Uses Nushell pipelines and list operations
 - **Mutable State Management** - Tracks game state with mutable variables
-- **Error Handling** - try/catch blocks for graceful input validation
-- **Interactive I/O** - Real-time user input with immediate feedback
+- **Native Input Handling** - Built-in `input list` for user selection
 - **List Processing** - Advanced filtering using `where` clauses and predicates
+- **Terminal Display** - Native `ansi` commands and `clear` function
 
 ## File Structure
 
