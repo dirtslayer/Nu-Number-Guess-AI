@@ -20,7 +20,7 @@ def game [] {
         print $"🌟 Attempt ($try)/($max_tries)"
         print "🔍 Select your mystical choice:"
         
-        let guess = ($choices | input list --display {|x| $"(ansi cyan_bold)($x)(ansi reset)"})
+        let guess = ($choices | input list)
         
         if $guess in $attempts {
             print "⚠️ The spirits whisper: You already tried that number!"
@@ -63,7 +63,7 @@ loop {
     let won = (game)
     print ""
     
-    let play_again = (["Yes", "No"] | input list --display {|x| $x})
+    let play_again = (["Yes", "No"] | input list)
     if $play_again == "No" {
         break
     }

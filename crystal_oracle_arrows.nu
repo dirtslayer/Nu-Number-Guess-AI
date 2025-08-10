@@ -17,7 +17,7 @@ def crystal_game [] {
         print $"✨ Sacred numbers remaining: (($available_numbers | each {|x| $x | into string} | str join ', '))"
         print ""
         
-        let guess = ($available_numbers | input list --display {|x| $"🔮 (ansi cyan_bold)($x)(ansi reset)"})
+        let guess = ($available_numbers | input list)
         
         $guess_history = ($guess_history | append $guess)
         
@@ -65,7 +65,7 @@ loop {
     }
     
     print ""
-    let continue_playing = (["Begin New Divination", "Exit to Mortal Realm"] | input list --display {|x| $x})
+    let continue_playing = (["Begin New Divination", "Exit to Mortal Realm"] | input list)
     
     if $continue_playing == "Exit to Mortal Realm" {
         break
