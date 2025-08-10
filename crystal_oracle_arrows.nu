@@ -7,10 +7,15 @@ print ""
 
 # Main game logic
 def crystal_game [] {
+    clear
     let secret = (random int 1..10)
     mut available_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     mut guess_history = []
     let max_attempts = 6
+    
+    print "🔮 Welcome to the Crystal Oracle! 🔮"
+    print "Navigate with ↑/↓ arrows, select with Enter"
+    print ""
     
     for attempt in 1..$max_attempts {
         print $"🌟 Attempt ($attempt)/($max_attempts) - Choose your mystical number:"
@@ -70,9 +75,7 @@ loop {
     if $continue_playing == "Exit to Mortal Realm" {
         break
     }
-    print ""
-    print "---"
-    print ""
+    clear
 }
 
 print "🌙 The Crystal Oracle fades into the ethereal mists... 🌙"

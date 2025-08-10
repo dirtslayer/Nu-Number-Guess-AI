@@ -8,11 +8,15 @@ print ""
 
 # Main game function
 def game [] {
+    clear
     let secret = (random int 1..10)
     mut choices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     mut attempts = []
     let max_tries = 6
     
+    print "🔮 Welcome to the Crystal Oracle! 🔮"
+    print "The mystical crystal holds a number between 1 and 10..."
+    print ""
     print $"✨ The crystal energy swirls... Available numbers: (($choices | each {|x| $x | into string} | str join ', '))"
     print ""
     
@@ -67,9 +71,7 @@ loop {
     if $play_again == "No" {
         break
     }
-    print ""
-    print "---"
-    print ""
+    clear
 }
 
 print "🌙 Thanks for consulting the Crystal Oracle! 🌙"
