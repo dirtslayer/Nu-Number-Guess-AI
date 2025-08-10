@@ -1,74 +1,9 @@
 #!/usr/bin/env nu
 
-# Crystal Oracle with True Arrow Navigation
+# Crystal Oracle with Arrow Navigation using input list
 print "🔮 Welcome to the Crystal Oracle! 🔮"
 print "Navigate with ↑/↓ arrows, select with Enter"
 print ""
-
-# Function to clear screen and show current selection
-def display_choices [choices: list<int>, selected: int, attempt: int, max_attempts: int] {
-    # Clear screen and move cursor to top
-    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
-    
-    print "🔮 Crystal Oracle - Number Divination 🔮"
-    print ""
-    print $"🌟 Attempt ($attempt)/($max_attempts) - Choose your mystical number:"
-    print ""
-    
-    # Display each choice with highlight for selected
-    for i in 0..(($choices | length) - 1) {
-        let num = ($choices | get $i)
-        if $i == $selected {
-            print $"  ► (ansi cyan_bold)($num)(ansi reset) ◄"  # Highlighted selection
-        } else {
-            print $"    ($num)"
-        }
-    }
-    
-    print ""
-    print "Use ↑/↓ to navigate, Enter to select, Ctrl+C to exit"
-}
-
-# Raw terminal input handling
-def get_arrow_selection [choices: list<int>, attempt: int, max_attempts: int] -> int {
-    mut selected_idx = 0
-    
-    # Set terminal to raw mode for immediate key capture
-    bash -c "stty raw -echo"
-    
-    # Display initial menu
-    display_choices $choices $selected_idx $attempt $max_attempts
-    
-    loop {
-        # Read single character
-        let char = (bash -c "dd bs=1 count=1 2>/dev/null" | into binary)
-        let byte = ($char | get 0)
-        
-        if $byte == 27 { # ESC - start of arrow sequence
-            let seq1 = (bash -c "dd bs=1 count=1 2>/dev/null" | into binary | get 0)
-            let seq2 = (bash -c "dd bs=1 count=1 2>/dev/null" | into binary | get 0)
-            
-            if $seq1 == 91 { # '[' 
-                if $seq2 == 65 { # Up arrow
-                    $selected_idx = if $selected_idx > 0 { $selected_idx - 1 } else { ($choices | length) - 1 }
-                    display_choices $choices $selected_idx $attempt $max_attempts
-                } else if $seq2 == 66 { # Down arrow  
-                    $selected_idx = if $selected_idx < (($choices | length) - 1) { $selected_idx + 1 } else { 0 }
-                    display_choices $choices $selected_idx $attempt $max_attempts
-                }
-            }
-        } else if $byte == 13 { # Enter
-            # Restore terminal mode
-            bash -c "stty sane"
-            return ($choices | get $selected_idx)
-        } else if $byte == 3 { # Ctrl+C
-            # Restore terminal mode and exit
-            bash -c "stty sane"
-            print "\n🌙 Crystal consultation ended..."
-            exit 0
-        }
-    }
-}
 
 # Main game logic
 def crystal_game [] {
@@ -78,12 +13,11 @@ def crystal_game [] {
     let max_attempts = 6
     
     for attempt in 1..$max_attempts {
-        let guess = (get_arrow_selection $available_numbers $attempt $max_attempts)
-        
-        # Clear screen for result
-        print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
-        print "🔮 Crystal Oracle - Number Divination 🔮"
+        print $"🌟 Attempt ($attempt)/($max_attempts) - Choose your mystical number:"
+        print $"✨ Sacred numbers remaining: (($available_numbers | each {|x| $x | into string} | str join ', '))"
         print ""
+        
+        let guess = ($available_numbers | input list --display {|x| $"🔮 (ansi cyan_bold)($x)(ansi reset)"})
         
         $guess_history = ($guess_history | append $guess)
         
@@ -109,18 +43,10 @@ def crystal_game [] {
             $available_numbers = ($available_numbers | where $it < $guess)
         }
         
-        print $"✨ Sacred numbers remaining: (($available_numbers | each {|x| $x | into string} | str join ', '))"
         print ""
-        print "Press any key to continue..."
-        
-        # Wait for keypress
-        bash -c "stty raw -echo; dd bs=1 count=1 2>/dev/null; stty sane" | ignore
     }
     
     # Game over
-    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
-    print "🔮 Crystal Oracle - Number Divination 🔮"
-    print ""
     print "💀 The crystal's power wanes..."
     print $"The hidden number was: (ansi red_bold)($secret)(ansi reset)"
     print $"Your noble attempts: (($guess_history | each {|x| $x | into string} | str join ' → '))"
@@ -129,47 +55,26 @@ def crystal_game [] {
 }
 
 # Game loop with replay option
-def main_menu [] -> bool {
-    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
-    print "🔮 Crystal Oracle - Main Sanctum 🔮"
-    print ""
-    print "  1) Begin New Divination"
-    print "  2) Exit to Mortal Realm"
-    print ""
-    
-    loop {
-        let choice = (input "Select your path: ")
-        match $choice {
-            "1" => { return true }
-            "2" => { return false }
-            _ => { print "Choose 1 or 2, seeker..." }
-        }
-    }
-}
-
-# Main execution
-print -n $"(ansi cursor_home)(ansi clear_entire_screen)"  # Clear screen initially
-
 loop {
-    if (main_menu) {
-        let victory = (crystal_game)
-        
-        if $victory {
-            print "🌟 The crystal bestows its blessing upon your wisdom! 🌟"
-        } else {
-            print "🌙 The mysteries deepen, but knowledge grows with each attempt... 🌙"
-        }
-        
-        print ""
-        print "Press any key to return to the sanctum..."
-        bash -c "stty raw -echo; dd bs=1 count=1 2>/dev/null; stty sane" | ignore
-        
+    let victory = (crystal_game)
+    
+    if $victory {
+        print "🌟 The crystal bestows its blessing upon your wisdom! 🌟"
     } else {
+        print "🌙 The mysteries deepen, but knowledge grows with each attempt... 🌙"
+    }
+    
+    print ""
+    let continue_playing = (["Begin New Divination", "Exit to Mortal Realm"] | input list --display {|x| $x})
+    
+    if $continue_playing == "Exit to Mortal Realm" {
         break
     }
+    print ""
+    print "---"
+    print ""
 }
 
-print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
 print "🌙 The Crystal Oracle fades into the ethereal mists... 🌙"
 print "Thank you for your mystical consultation!"
 print ""

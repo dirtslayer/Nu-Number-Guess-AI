@@ -1,43 +1,10 @@
 #!/usr/bin/env nu
 
-# Crystal Oracle - Number Guessing Game in Nushell with Arrow Key Selection
+# Crystal Oracle - Number Guessing Game in Nushell
 print "🔮 Welcome to the Crystal Oracle! 🔮"
 print "The mystical crystal holds a number between 1 and 10..."
-print "Select from the numbered menu options"
+print "Navigate with arrow keys and select with Enter"
 print ""
-
-# Function to display numbered menu
-def show_menu [choices: list<int>] {
-    print "🔍 Select your mystical choice:"
-    
-    for i in 0..(($choices | length) - 1) {
-        let num = ($choices | get $i)
-        print $"  ($i + 1)) (ansi cyan_bold)($num)(ansi reset)"
-    }
-    print ""
-}
-
-# Function to get user selection from numbered menu
-def get_selection [choices: list<int>] -> int {
-    show_menu $choices
-    
-    loop {
-        let selection = (input $"Enter choice (1-(($choices | length))): ")
-        
-        let choice_num = try {
-            $selection | into int
-        } catch {
-            print "⚠️ Please enter a valid number!"
-            continue
-        }
-        
-        if $choice_num >= 1 and $choice_num <= ($choices | length) {
-            return ($choices | get ($choice_num - 1))
-        } else {
-            print $"⚠️ Please choose between 1 and (($choices | length))"
-        }
-    }
-}
 
 # Main game function
 def game [] {
@@ -51,8 +18,9 @@ def game [] {
     
     for try in 1..$max_tries {
         print $"🌟 Attempt ($try)/($max_tries)"
+        print "🔍 Select your mystical choice:"
         
-        let guess = (get_selection $choices)
+        let guess = ($choices | input list --display {|x| $"(ansi cyan_bold)($x)(ansi reset)"})
         
         if $guess in $attempts {
             print "⚠️ The spirits whisper: You already tried that number!"
@@ -95,8 +63,8 @@ loop {
     let won = (game)
     print ""
     
-    let again = (input "Play again? (y/n): ")
-    if not (($again | str downcase) in ["y", "yes"]) {
+    let play_again = (["Yes", "No"] | input list --display {|x| $x})
+    if $play_again == "No" {
         break
     }
     print ""
