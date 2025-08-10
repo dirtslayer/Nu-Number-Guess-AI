@@ -23,17 +23,17 @@ The Crystal Oracle holds a secret number between 1 and 10. Your task is to divin
    
 2. **Run the Game**:
    ```bash
-   # Arrow key navigation version (recommended)
-   nu crystal_oracle_arrows.nu
-   # OR traditional numbered menu version
+   # Run the Crystal Oracle game
    nu number_oracle.nu
+   
+   # OR use the shell script
+   ./run_game.sh
    ```
 
 3. **Gameplay**:
    - The crystal chooses a number between 1-10
    - You have up to 6 attempts to find it
-   - **Arrow Key Version**: Use ↑/↓ to navigate, Enter to select
-   - **Menu Version**: Choose from numbered options
+   - Use ↑/↓ arrows to navigate the choice list, Enter to select
    - The crystal whispers "higher" or "lower" 
    - Only remaining valid choices are shown
    - Win by finding the number within the attempt limit!
@@ -60,17 +60,19 @@ The Crystal Oracle holds a secret number between 1 and 10. Your task is to divin
 ## Technical Implementation
 
 Built entirely in Nushell script language featuring:
-- Functional programming patterns with Nushell pipelines
+- **Pure Nushell** - No bash calls or external dependencies
+- **Native Input List** - Uses built-in `input list` for arrow key navigation
 - List filtering and manipulation using `where` clauses
-- Error handling with `try`/`catch` blocks
-- Interactive input/output with validation
+- **Clean Display** - Native `ansi` commands and `clear` function
+- Functional programming patterns with Nushell pipelines
 - Mutable state management for game progression
 
 ## File Structure
 
-- `crystal_oracle_arrows.nu` - Arrow key navigation version (recommended)
-- `number_oracle.nu` - Traditional numbered menu version  
-- `README.md` - This documentation
+- `number_oracle.nu` - Main Crystal Oracle game script
+- `run_game.sh` - Simple shell script to launch the game
+- `README.md` - This documentation  
+- `replit.md` - Project architecture and development notes
 
 ## Example Game Session
 

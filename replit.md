@@ -64,3 +64,18 @@ This is a single-file Nushell script that implements a complete terminal-based g
 - Progressive difficulty through choice reduction
 - Achievement tracking with attempt counting
 - Engaging fantasy narrative throughout gameplay
+
+## Development History
+
+### Prompts Used to Create the App
+
+| Stage | User Request | Description |
+|-------|-------------|-------------|
+| Initial Concept | "Create a terminal-based number guessing game using Nushell where the player selects integers between 1-10 from a dynamically filtered list" | Established core game concept with dynamic choice filtering |
+| Input Method | "Never call bash from nushell scripts - use native nushell functions only" | Enforced pure Nushell implementation requirements |
+| Simplified Input | "i do not ever want to call bash from a nushell script, PLEASE. nushell has a builtin 'input list' function. [1 2 3] \| input list ---> pick from 1 2 3" | Directed to use native `input list` instead of complex input handling |
+| Clean Styling | "i dont think input list supports styling with a closure, remove the --display and closure" | Simplified to basic `input list` without styling attempts |
+| Screen Management | "you can use the nushell function clear between each round and game" | Added `clear` function for clean display transitions |
+| Version Selection | "ok i am satisfied and prefer number_oracle.nu, so you can remove crystal_oracle_arrows.nu" | Consolidated to single preferred version |
+| Project Cleanup | "not quite, i need to remove all the javascript stuff, this is not a web project, vite and ts, all that needs to be removed" | Transformed from web project to pure terminal project |
+| Documentation | "update the readme to reflect the current files, also add a table in the replit.md with all the prompts used to create the app" | Current documentation update request |
