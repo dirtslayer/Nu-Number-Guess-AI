@@ -2,7 +2,7 @@
 
 This is a terminal-based number guessing game built with Nushell featuring dynamic choice filtering and interactive feedback. The "Crystal Oracle" is a mystical terminal adventure where players divine sacred numbers between 1-10 using strategic guessing enhanced by filtered choices.
 
-The project is a single Nushell script that provides an immersive command-line gaming experience with fantasy theming, input validation, attempt tracking, and replay functionality. The game implements intelligent choice filtering - after each guess, only remaining valid numbers are shown, making gameplay more strategic and educational.
+The project is a single Nushell script that provides an immersive command-line gaming experience with fantasy theming, native `input list` selection, attempt tracking, and replay functionality. The game implements intelligent choice filtering - after each guess, only remaining valid numbers are shown, making gameplay more strategic and educational.
 
 # User Preferences
 
@@ -36,7 +36,7 @@ This is a single-file Nushell script that implements a complete terminal-based g
 ## File Structure
 
 ### Primary Files
-- `number_oracle.nu` - Main game script with complete functionality
+- `number_oracle.nu` - Main game script with complete functionality using native `input list`
 - `README.md` - Comprehensive documentation and usage instructions
 
 ### Development Files
