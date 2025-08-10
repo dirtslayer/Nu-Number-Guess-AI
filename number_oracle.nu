@@ -12,7 +12,7 @@ def show_menu [choices: list<int>] {
     
     for i in 0..(($choices | length) - 1) {
         let num = ($choices | get $i)
-        print $"  ($i + 1)) \033[1;36m($num)\033[0m"
+        print $"  ($i + 1)) (ansi cyan_bold)($num)(ansi reset)"
     }
     print ""
 }

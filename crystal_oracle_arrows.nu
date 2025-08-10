@@ -8,7 +8,7 @@ print ""
 # Function to clear screen and show current selection
 def display_choices [choices: list<int>, selected: int, attempt: int, max_attempts: int] {
     # Clear screen and move cursor to top
-    print -n "\033[2J\033[H"
+    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
     
     print "🔮 Crystal Oracle - Number Divination 🔮"
     print ""
@@ -19,7 +19,7 @@ def display_choices [choices: list<int>, selected: int, attempt: int, max_attemp
     for i in 0..(($choices | length) - 1) {
         let num = ($choices | get $i)
         if $i == $selected {
-            print $"  ► \033[1;36m($num)\033[0m ◄"  # Highlighted selection
+            print $"  ► (ansi cyan_bold)($num)(ansi reset) ◄"  # Highlighted selection
         } else {
             print $"    ($num)"
         }
@@ -81,19 +81,19 @@ def crystal_game [] {
         let guess = (get_arrow_selection $available_numbers $attempt $max_attempts)
         
         # Clear screen for result
-        print -n "\033[2J\033[H"
+        print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
         print "🔮 Crystal Oracle - Number Divination 🔮"
         print ""
         
         $guess_history = ($guess_history | append $guess)
         
-        print $"🔮 You divine the number: \033[1;33m($guess)\033[0m"
+        print $"🔮 You divine the number: (ansi yellow_bold)($guess)(ansi reset)"
         print ""
         
         if $guess == $secret {
             print "🎉 ✨ MYSTICAL TRIUMPH! ✨ 🎉"
             print ""
-            print $"The crystal reveals its truth: \033[1;32m($secret)\033[0m"
+            print $"The crystal reveals its truth: (ansi green_bold)($secret)(ansi reset)"
             print $"Enlightenment achieved in ($attempt) sacred attempts!"
             print $"Your mystical journey: (($guess_history | each {|x| $x | into string} | str join ' → '))"
             print ""
@@ -102,10 +102,10 @@ def crystal_game [] {
         
         # Provide guidance and filter choices
         if $guess < $secret {
-            print "🔮 The crystal whispers: '\033[1;35mSeek higher realms...\033[0m'"
+            print $"🔮 The crystal whispers: '(ansi purple_bold)Seek higher realms...(ansi reset)'"
             $available_numbers = ($available_numbers | where $it > $guess)
         } else {
-            print "🔮 The ancient spirits murmur: '\033[1;35mDescend to lower depths...\033[0m'"
+            print $"🔮 The ancient spirits murmur: '(ansi purple_bold)Descend to lower depths...(ansi reset)'"
             $available_numbers = ($available_numbers | where $it < $guess)
         }
         
@@ -118,11 +118,11 @@ def crystal_game [] {
     }
     
     # Game over
-    print -n "\033[2J\033[H"
+    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
     print "🔮 Crystal Oracle - Number Divination 🔮"
     print ""
     print "💀 The crystal's power wanes..."
-    print $"The hidden number was: \033[1;31m($secret)\033[0m"
+    print $"The hidden number was: (ansi red_bold)($secret)(ansi reset)"
     print $"Your noble attempts: (($guess_history | each {|x| $x | into string} | str join ' → '))"
     print ""
     return false
@@ -130,7 +130,7 @@ def crystal_game [] {
 
 # Game loop with replay option
 def main_menu [] -> bool {
-    print -n "\033[2J\033[H"
+    print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
     print "🔮 Crystal Oracle - Main Sanctum 🔮"
     print ""
     print "  1) Begin New Divination"
@@ -148,7 +148,7 @@ def main_menu [] -> bool {
 }
 
 # Main execution
-print -n "\033[2J\033[H"  # Clear screen initially
+print -n $"(ansi cursor_home)(ansi clear_entire_screen)"  # Clear screen initially
 
 loop {
     if (main_menu) {
@@ -169,7 +169,7 @@ loop {
     }
 }
 
-print -n "\033[2J\033[H"
+print -n $"(ansi cursor_home)(ansi clear_entire_screen)"
 print "🌙 The Crystal Oracle fades into the ethereal mists... 🌙"
 print "Thank you for your mystical consultation!"
 print ""
