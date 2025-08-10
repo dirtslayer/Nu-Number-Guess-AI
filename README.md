@@ -8,9 +8,10 @@ The Crystal Oracle holds a secret number between 1 and 10. Your task is to divin
 
 ## Features
 
+- **Arrow Key Navigation**: Use ↑/↓ arrows to navigate choices, Enter to select
 - **Dynamic Choice Filtering**: After each guess, only valid remaining numbers are shown
 - **Fantasy Theme**: Mystical language and emojis create an immersive experience  
-- **Input Validation**: Handles invalid inputs gracefully with helpful messages
+- **Full Screen Interface**: Clean, immersive terminal display with screen clearing
 - **Attempt Tracking**: Shows your guessing journey and remaining attempts
 - **Replay Option**: Continue consulting the oracle with multiple rounds
 - **Strategic Gameplay**: Filtered choices encourage logical thinking
@@ -22,16 +23,17 @@ The Crystal Oracle holds a secret number between 1 and 10. Your task is to divin
    
 2. **Run the Game**:
    ```bash
+   # Arrow key navigation version (recommended)
+   nu crystal_oracle_arrows.nu
+   # OR traditional numbered menu version
    nu number_oracle.nu
-   # OR make executable and run directly
-   chmod +x number_oracle.nu
-   ./number_oracle.nu
    ```
 
 3. **Gameplay**:
    - The crystal chooses a number between 1-10
    - You have up to 6 attempts to find it
-   - Enter your guess when prompted
+   - **Arrow Key Version**: Use ↑/↓ to navigate, Enter to select
+   - **Menu Version**: Choose from numbered options
    - The crystal whispers "higher" or "lower" 
    - Only remaining valid choices are shown
    - Win by finding the number within the attempt limit!
@@ -66,7 +68,8 @@ Built entirely in Nushell script language featuring:
 
 ## File Structure
 
-- `number_oracle.nu` - Main game script
+- `crystal_oracle_arrows.nu` - Arrow key navigation version (recommended)
+- `number_oracle.nu` - Traditional numbered menu version  
 - `README.md` - This documentation
 
 ## Example Game Session

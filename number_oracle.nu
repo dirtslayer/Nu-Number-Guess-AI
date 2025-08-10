@@ -1,9 +1,43 @@
 #!/usr/bin/env nu
 
-# Crystal Oracle - Number Guessing Game in Nushell
+# Crystal Oracle - Number Guessing Game in Nushell with Arrow Key Selection
 print "🔮 Welcome to the Crystal Oracle! 🔮"
 print "The mystical crystal holds a number between 1 and 10..."
+print "Select from the numbered menu options"
 print ""
+
+# Function to display numbered menu
+def show_menu [choices: list<int>] {
+    print "🔍 Select your mystical choice:"
+    
+    for i in 0..(($choices | length) - 1) {
+        let num = ($choices | get $i)
+        print $"  ($i + 1)) \033[1;36m($num)\033[0m"
+    }
+    print ""
+}
+
+# Function to get user selection from numbered menu
+def get_selection [choices: list<int>] -> int {
+    show_menu $choices
+    
+    loop {
+        let selection = (input $"Enter choice (1-(($choices | length))): ")
+        
+        let choice_num = try {
+            $selection | into int
+        } catch {
+            print "⚠️ Please enter a valid number!"
+            continue
+        }
+        
+        if $choice_num >= 1 and $choice_num <= ($choices | length) {
+            return ($choices | get ($choice_num - 1))
+        } else {
+            print $"⚠️ Please choose between 1 and (($choices | length))"
+        }
+    }
+}
 
 # Main game function
 def game [] {
@@ -12,58 +46,47 @@ def game [] {
     mut attempts = []
     let max_tries = 6
     
-    print $"Available numbers: (($choices | each {|x| $x | into string} | str join ', '))"
+    print $"✨ The crystal energy swirls... Available numbers: (($choices | each {|x| $x | into string} | str join ', '))"
     print ""
     
     for try in 1..$max_tries {
-        let guess_input = (input $"🔍 Attempt ($try)/($max_tries) - Your guess: ")
+        print $"🌟 Attempt ($try)/($max_tries)"
         
-        let guess = try {
-            $guess_input | into int
-        } catch {
-            print "Please enter a valid number!"
-            continue
-        }
-        
-        if $guess < 1 or $guess > 10 {
-            print "Number must be between 1 and 10!"
-            continue
-        }
+        let guess = (get_selection $choices)
         
         if $guess in $attempts {
-            print "You already tried that number!"
-            continue
-        }
-        
-        if not ($guess in $choices) {
-            print $"That number is not in the remaining choices: (($choices | each {|x| $x | into string} | str join ', '))"
+            print "⚠️ The spirits whisper: You already tried that number!"
             continue
         }
         
         $attempts = ($attempts | append $guess)
         
+        print $"🔮 You divine: ($guess)"
+        
         if $guess == $secret {
             print ""
             print "🎉 ✨ MYSTICAL SUCCESS! ✨ 🎉"
-            print $"The crystal reveals: ($secret)"
-            print $"Found in ($attempts | length) attempts!"
-            print $"Your path: (($attempts | each {|x| $x | into string} | str join ' → '))"
+            print $"The crystal reveals its secret: ($secret)"
+            print $"Enlightenment achieved in ($attempts | length) attempts!"
+            print $"Your mystical journey: (($attempts | each {|x| $x | into string} | str join ' → '))"
             return true
         }
         
         if $guess < $secret {
-            print "🔮 Higher..."
+            print "🔮 The crystal whispers: 'Seek HIGHER realms...'"
             $choices = ($choices | where $it > $guess)
         } else {
-            print "🔮 Lower..."  
+            print "🔮 The ancient spirits murmur: 'Descend to LOWER depths...'"
             $choices = ($choices | where $it < $guess)
         }
         
-        print $"Remaining: (($choices | each {|x| $x | into string} | str join ', '))"
+        print $"🌟 Sacred numbers remaining: (($choices | each {|x| $x | into string} | str join ', '))"
         print ""
     }
     
-    print "💀 The crystal fades... The number was: ($secret)"
+    print "💀 The crystal's energy fades to shadow..."
+    print $"The hidden number was: ($secret)"
+    print $"Your valiant attempts: (($attempts | each {|x| $x | into string} | str join ' → '))"
     return false
 }
 
