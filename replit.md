@@ -6,6 +6,10 @@ The project is a single Nushell script that provides an immersive command-line g
 
 # User Preferences
 
+**Developer**: Darrell D (dirtslayer@gmail.com)  
+**Project Date**: August 10, 2025  
+**Platform**: Replit AI Development Test  
+
 Preferred communication style: Simple, everyday language.
 
 # System Architecture

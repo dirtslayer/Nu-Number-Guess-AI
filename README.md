@@ -1,5 +1,9 @@
 # Crystal Oracle - Nushell Number Guessing Game
 
+**AI Development Test Project**  
+Created in Replit on August 10, 2025  
+Developer: Darrell D (dirtslayer@gmail.com)
+
 A mystical terminal-based number guessing game built with Nushell that features dynamic choice filtering and interactive feedback.
 
 ## Game Description
